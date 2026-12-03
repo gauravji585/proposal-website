@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <audio id="bg-music" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="floating-hearts" id="floating-hearts"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <button class="music-toggle" id="music-toggle" aria-label="Toggle music">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+    </button>
+
+    <main class="main-content">
+        <section class="scene scene-1 active" id="scene-1">
+            <div class="envelope-container" id="envelope-container">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="letter" id="letter">
+                            <div class="letter-content" id="letter-content"></div>
+                            <div class="letter-signature">
+                                <span class="signature-text">Forever yours,</span>
+                                <span class="signature-name" id="signature-name"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="tap-hint" id="tap-hint">Tap the envelope to open</p>
+            </div>
+        </section>
+
+        <section class="scene scene-2" id="scene-2">
+            <div class="memory-gallery" id="memory-gallery">
+                <h2 class="section-title">Our Memories</h2>
+                <div class="memories-grid" id="memories-grid"></div>
+                <button class="btn btn-primary" id="next-scene-2">Continue →</button>
+            </div>
+        </section>
+
+        <section class="scene scene-3" id="scene-3">
+            <div class="proposal-scene">
+                <div class="illustration-container">
+                    <svg class="couple-illustration" viewBox="0 0 400 400" id="couple-svg">
+                        <defs>
+                            <linearGradient id="heart-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e85d75"/>
+                                <stop offset="100%" stop-color="#d6336c"/>
+                            </linearGradient>
+                            <linearGradient id="skin-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f5d6c6"/>
+                                <stop offset="100%" stop-color="#e8b4a0"/>
+                            </linearGradient>
+                        </defs>
+                        <g id="couple-group">
+                            <!-- Person 1 (left) -->
+                            <g id="person-1" class="person">
+                                <ellipse class="body" cx="130" cy="320" rx="45" ry="70" fill="url(#skin-gradient)"/>
+                                <ellipse class="head" cx="130" cy="220" rx="40" ry="45" fill="url(#skin-gradient)"/>
+                                <ellipse class="hair" cx="130" cy="195" rx="42" ry="35" fill="#3d2b25"/>
+                                <path class="hair-front" d="M100 200 Q130 170 160 200" fill="#3d2b25"/>
+                                <ellipse class="eye" cx="118" cy="215" rx="5" ry="7" fill="#2d1b15"/>
+                                <ellipse class="eye" cx="142" cy="215" rx="5" ry="7" fill="#2d1b15"/>
+                                <path class="smile" d="M115 235 Q130 245 145 235" stroke="#2d1b15" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <ellipse class="cheek" cx="108" cy="230" rx="8" ry="5" fill="#e8a898" opacity="0.6"/>
+                                <ellipse class="cheek" cx="152" cy="230" rx="8" ry="5" fill="#e8a898" opacity="0.6"/>
+                                <ellipse class="arm" cx="90" cy="300" rx="15" ry="50" fill="url(#skin-gradient)"/>
+                                <ellipse class="hand" cx="85" cy="355" rx="14" ry="14" fill="url(#skin-gradient)"/>
+                            </g>
+                            <!-- Person 2 (right) -->
+                            <g id="person-2" class="person">
+                                <ellipse class="body" cx="270" cy="320" rx="40" ry="65" fill="url(#skin-gradient)"/>
+                                <ellipse class="head" cx="270" cy="225" rx="38" ry="42" fill="url(#skin-gradient)"/>
+                                <ellipse class="hair" cx="270" cy="200" rx="40" ry="38" fill="#5c4033"/>
+                                <path class="hair-front" d="M245 210 Q270 180 295 210" fill="#5c4033"/>
+                                <ellipse class="eye" cx="258" cy="220" rx="5" ry="7" fill="#2d1b15"/>
+                                <ellipse class="eye" cx="282" cy="220" rx="5" ry="7" fill="#2d1b15"/>
+                                <path class="smile" d="M255 240 Q270 250 285 240" stroke="#2d1b15" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <ellipse class="cheek" cx="248" cy="235" rx="8" ry="5" fill="#e8a898" opacity="0.6"/>
+                                <ellipse class="cheek" cx="292" cy="235" rx="8" ry="5" fill="#e8a898" opacity="0.6"/>
+                                <ellipse class="arm" cx="310" cy="300" rx="15" ry="50" fill="url(#skin-gradient)"/>
+                                <ellipse class="hand" cx="315" cy="355" rx="14" ry="14" fill="url(#skin-gradient)"/>
+                            </g>
+                            <!-- Floating hearts between them -->
+                            <g id="floating-hearts-svg">
+                                <path class="heart-small" d="M200 240 L205 235 Q210 230 205 225 Q200 220 195 225 Q190 230 195 235 Z" fill="url(#heart-gradient)" opacity="0.8"/>
+                                <path class="heart-small" d="M195 260 L200 255 Q205 250 200 245 Q195 240 190 245 Q185 250 190 255 Z" fill="url(#heart-gradient)" opacity="0.6" transform="scale(0.7)"/>
+                                <path class="heart-small" d="M205 270 L210 265 Q215 260 210 255 Q205 250 200 255 Q195 260 200 265 Z" fill="url(#heart-gradient)" opacity="0.7" transform="scale(0.5) translate(20, 10)"/>
+                            </g>
+                            <!-- Proposal heart -->
+                            <g id="proposal-heart" class="proposal-heart" style="opacity: 0; transform: scale(0);">
+                                <path class="heart-main" d="M200 180 L210 170 Q220 160 210 150 Q200 140 190 150 Q180 160 190 170 Z" fill="url(#heart-gradient)"/>
+                                <path class="heart-shine" d="M195 158 Q200 155 203 158 Q200 160 195 158" fill="rgba(255,255,255,0.5)"/>
+                            </g>
+                            <!-- Ring box -->
+                            <g id="ring-box" class="ring-box" style="opacity: 0; transform: translateY(20px) scale(0.8);">
+                                <rect x="185" y="340" width="30" height="20" rx="3" fill="#2d1b15"/>
+                                <rect x="185" y="335" width="30" height="8" rx="3" fill="#3d2b25"/>
+                                <circle class="ring" cx="200" cy="345" r="6" fill="none" stroke="#f5d6c6" stroke-width="2"/>
+                                <circle class="ring-diamond" cx="200" cy="345" r="3" fill="#e8f4fd"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <div class="proposal-text">
+                    <h1 class="proposal-title" id="proposal-title"></h1>
+                    <p class="proposal-message" id="proposal-message"></p>
+                    <div class="proposal-buttons">
+                        <button class="btn btn-primary btn-lg" id="yes-btn">Yes! 💕</button>
+                        <button class="btn btn-secondary btn-lg" id="no-btn">No 💔</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="scene scene-4" id="scene-4">
+            <div class="celebration">
+                <div class="celebration-illustration">
+                    <svg viewBox="0 0 400 400" id="celebration-svg">
+                        <defs>
+                            <linearGradient id="celebration-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff6b9d"/>
+                                <stop offset="50%" stop-color="#e85d75"/>
+                                <stop offset="100%" stop-color="#d6336c"/>
+                            </linearGradient>
+                            <radialGradient id="glow-gradient" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="rgba(255,255,255,0.8)"/>
+                                <stop offset="100%" stop-color="rgba(232,93,117,0)"/>
+                            </radialGradient>
+                        </defs>
+                        <g id="celebration-couple">
+                            <g class="person" transform="translate(80, 50)">
+                                <ellipse class="body" cx="130" cy="320" rx="45" ry="70" fill="url(#skin-gradient)"/>
+                                <ellipse class="head" cx="130" cy="220" rx="40" ry="45" fill="url(#skin-gradient)"/>
+                                <ellipse class="hair" cx="130" cy="195" rx="42" ry="35" fill="#3d2b25"/>
+                                <path class="hair-front" d="M100 200 Q130 170 160 200" fill="#3d2b25"/>
+                                <ellipse class="eye-closed" cx="118" cy="215" rx="6" ry="2" fill="#2d1b15"/>
+                                <ellipse class="eye-closed" cx="142" cy="215" rx="6" ry="2" fill="#2d1b15"/>
+                                <path class="smile-big" d="M110 235 Q130 255 150 235" stroke="#2d1b15" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <ellipse class="cheek" cx="105" cy="225" rx="10" ry="6" fill="#e8a898" opacity="0.8"/>
+                                <ellipse class="cheek" cx="155" cy="225" rx="10" ry="6" fill="#e8a898" opacity="0.8"/>
+                                <ellipse class="arm-up" cx="85" cy="280" rx="15" ry="55" fill="url(#skin-gradient)"/>
+                                <ellipse class="hand-up" cx="75" cy="230" rx="14" ry="14" fill="url(#skin-gradient)"/>
+                            </g>
+                            <g class="person" transform="translate(180, 50)">
+                                <ellipse class="body" cx="130" cy="320" rx="40" ry="65" fill="url(#skin-gradient)"/>
+                                <ellipse class="head" cx="130" cy="225" rx="38" ry="42" fill="url(#skin-gradient)"/>
+                                <ellipse class="hair" cx="130" cy="200" rx="40" ry="38" fill="#5c4033"/>
+                                <path class="hair-front" d="M245 210 Q270 180 295 210" fill="#5c4033"/>
+                                <ellipse class="eye-closed" cx="258" cy="220" rx="6" ry="2" fill="#2d1b15"/>
+                                <ellipse class="eye-closed" cx="282" cy="220" rx="6" ry="2" fill="#2d1b15"/>
+                                <path class="smile-big" d="M250 240 Q270 260 290 240" stroke="#2d1b15" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <ellipse class="cheek" cx="245" cy="230" rx="10" ry="6" fill="#e8a898" opacity="0.8"/>
+                                <ellipse class="cheek" cx="295" cy="230" rx="10" ry="6" fill="#e8a898" opacity="0.8"/>
+                                <ellipse class="arm-up" cx="315" cy="280" rx="15" ry="55" fill="url(#skin-gradient)"/>
+                                <ellipse class="hand-up" cx="325" cy="230" rx="14" ry="14" fill="url(#skin-gradient)"/>
+                            </g>
+                        </g>
+                        <g id="celebration-hearts"></g>
+                        <circle class="glow-ring" cx="200" cy="200" r="120" fill="url(#glow-gradient)" opacity="0.3"/>
+                    </svg>
+                </div>
+                <h1 class="celebration-title" id="celebration-title"></h1>
+                <p class="celebration-message" id="celebration-message"></p>
+                <div class="celebration-details">
+                    <div class="detail-item">
+                        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>Forever starts now</span>
+                    </div>
+                    <div class="detail-item">
+                        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span id="countdown-timer">Counting...</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg" id="replay-btn">Replay Journey →</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Made with love for you ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
